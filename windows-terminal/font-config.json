@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "defaults": {
+      "font": {
+        "face": "JetBrainsMono NFM, LXGW WenKai Mono GB, LXGW WenKai Mono TC, LXGW WenKai Mono KR"
+      }
+    }
+  }
+}

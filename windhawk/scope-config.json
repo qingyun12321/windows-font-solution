@@ -1,0 +1,29 @@
+{
+  "engine": {
+    "Include": [
+      "dwm.exe"
+    ],
+    "InjectIntoCriticalProcesses": false,
+    "InjectIntoGames": false
+  },
+  "mods": {
+    "change-more-fonts": {
+      "version": "1.2.0",
+      "includeCustom": [
+        "*"
+      ],
+      "excludeCustom": [
+        "wetype_renderer.exe"
+      ]
+    },
+    "local@font-fallback-override-dual": {
+      "version": "2.4.0",
+      "include": [
+        "*"
+      ],
+      "excludeCustom": [
+        "wetype_renderer.exe"
+      ]
+    }
+  }
+}

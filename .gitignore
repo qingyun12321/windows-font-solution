@@ -1,0 +1,18 @@
+# Build artifacts & compiled Windhawk DLLs
+build/
+*.dll
+*.whl
+*.obj
+*.pdb
+*.lib
+
+# Local runtime backups
+*.bak
+*.bak-*
+*.backup.reg
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
