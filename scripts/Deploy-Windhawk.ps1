@@ -61,8 +61,13 @@ foreach ($t in $targets) {
 $cmfStaged  = Join-Path $modsSrcDir 'change-more-fonts.wh.cpp'
 $dualStaged = Join-Path $modsSrcDir 'local@font-fallback-override-dual.wh.cpp'
 
-if (-not (Test-Path $cmfStaged)) {
-    Write-Host "Downloading official change-more-fonts.wh.cpp from ramensoftware/windhawk-mods..." -ForegroundColor Cyan
+$needCmfDownload = -not (Test-Path $cmfStaged)
+if (-not $needCmfDownload) {
+    $existingVer = (Select-String -Path $cmfStaged -Pattern '@version\s+(\S+)' | Select-Object -First 1).Matches.Groups[1].Value
+    if ($existingVer -ne '1.3.0') { $needCmfDownload = $true }
+}
+if ($needCmfDownload) {
+    Write-Host "Downloading official change-more-fonts.wh.cpp (v1.3.0) from ramensoftware/windhawk-mods..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ramensoftware/windhawk-mods/main/mods/change-more-fonts.wh.cpp' -OutFile $cmfStaged -TimeoutSec 20
 }
 Copy-Item (Join-Path $whDir 'font-fallback-override-dual.wh.cpp') $dualStaged -Force
@@ -106,10 +111,10 @@ function Compile-WhMod {
 }
 
 $stamp   = Get-Date -Format 'HHmmss'
-$cmfDll  = "change-more-fonts_1.2.0_$stamp.dll"
+$cmfDll  = "change-more-fonts_1.3.0_$stamp.dll"
 $dualDll = "local@font-fallback-override-dual_2.4.0_$stamp.dll"
 
-Compile-WhMod -ModId 'change-more-fonts' -Version '1.2.0' -SourcePath $cmfStaged -DllName $cmfDll -ExtraFlags @('-lgdi32')
+Compile-WhMod -ModId 'change-more-fonts' -Version '1.3.0' -SourcePath $cmfStaged -DllName $cmfDll -ExtraFlags @('-lgdi32')
 Compile-WhMod -ModId 'local@font-fallback-override-dual' -Version '2.4.0' -SourcePath $dualStaged -DllName $dualDll -ExtraFlags @('-luser32', '-lgdi32', '-ldwrite', '-lole32', '-lwindowsapp')
 
 # 5. Apply Windhawk Engine & Mod Registry Configuration
@@ -151,7 +156,7 @@ function Register-WhMod {
 
 $cmfInclude = 'explorer.exe|StartMenuExperienceHost.exe|SearchHost.exe|ShellExperienceHost.exe|ShellHost.exe|TextInputHost.exe|SystemSettings.exe|dwm.exe|Notepad.exe|mspaint.exe|Taskmgr.exe|regedit.exe|mmc.exe|charmap.exe|msinfo32.exe'
 Register-WhMod `
-    -ModId 'change-more-fonts' -DllName $cmfDll -Version '1.2.0' `
+    -ModId 'change-more-fonts' -DllName $cmfDll -Version '1.3.0' `
     -Include $cmfInclude `
     -IncludeCustom ($scope.mods.'change-more-fonts'.includeCustom -join '|') `
     -ExcludeCustom ($scope.mods.'change-more-fonts'.excludeCustom -join '|') `

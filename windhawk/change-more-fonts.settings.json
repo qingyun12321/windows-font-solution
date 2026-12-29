@@ -1,6 +1,7 @@
 {
   "General.FontFamily": "Inter",
   "General.FontWeight": 0,
+  "General.DialogFontFamily": "",
   "General.TextSize": 100,
   "General.ChangeTitleBars": 1,
   "General.ForceBaseWeight": 0,
